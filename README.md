@@ -35,6 +35,11 @@ Thermal structure also varies with distance from the coast and season. Letelier 
 
 The model outputs were provided by the Centro de Estudios Avanzados en Zonas Áridas (CEAZA). The study periods are identified from the monthly files; the model time reference remains to be confirmed. The original NetCDF files are not distributed in this repository.
 
+
+![Study area and regional model domain off Coquimbo, Chile](figures/01_study_domain.png)
+
+*Figure 1. Location of the study area off north-central Chile. (a) Continental Chile and the approximate model domain; (b) regional enlargement. The red outline denotes the approximate extent (27.5–33.5°S, 75–71°W), not the exact ocean grid mask. Basemap: [Natural Earth, 1:50m](https://www.naturalearthdata.com/); Coquimbo coordinates: [UNGEGN](https://ungegn.un.org/dashboard/cities/details?id=2996), Instituto Geográfico Militar de Chile.*
+
 ## 3. Methodology
 
 | Step | Method and rationale |
@@ -52,29 +57,46 @@ The model outputs were provided by the Centro de Estudios Avanzados en Zonas Ár
 
 ## 4. Results
 
-### 4.1. Rotational cores and consistency with sea surface height
+### 4.1. Upper-layer circulation and thermal structure
 
-![Local sea surface height anomalies within rotational cores](figures/01_anomalia_nivel_mar.png)
+Monthly mean potential temperature, horizontal current vectors and sea surface height from March to June 2002 provide regional context for the subsequent comparison of April and May over the three years.
 
-*Figure 1. Local sea surface height anomalies (cm) within rotational cores in April and May 2000–2002. The diverging colour scale represents negative anomalies in blue and positive anomalies in red.*
+![Monthly potential temperature and upper-layer currents, March–June 2002](figures/02_temperature_currents_2002.png)
+
+*Figure 2. Monthly mean potential temperature (°C; colour) and upper-layer horizontal current vectors, March–June 2002. The reference vector corresponds to 0.5 m/s.*
+
+![Monthly sea surface height and upper-layer currents, March–June 2002](figures/03_ssh_currents_2002.png)
+
+*Figure 3. Monthly mean model sea surface height (m; colour) and upper-layer horizontal current vectors, March–June 2002. Sea surface height refers to the model sea surface elevation, not anomalies relative to a climatology. The reference vector corresponds to 0.5 m/s.*
+
+![Interannual comparison of upper-layer currents](figures/04_upper_layer_currents_2000_2002.png)
+
+*Figure 4. Magnitude of the monthly mean upper-layer horizontal current (m/s; colour) and velocity vectors, April and May 2000–2002. The common colour scale facilitates comparisons among periods.*
+
+
+### 4.2. Rotational cores and consistency with sea surface height
+
+![Local sea surface height anomalies within rotational cores](figures/05_local_ssh_anomalies.png)
+
+*Figure 5. Local sea surface height anomalies (cm) within rotational cores in April and May 2000–2002. The diverging colour scale represents negative anomalies in blue and positive anomalies in red.*
 
 The fraction of core area exhibiting the expected sign of the local SSH anomaly reaches **94.4–98.9% for cyclonic cores** and **89.3–95.3% for anticyclonic cores**. Agreement with surface temperature anomalies is more variable. The consistency between circulation and SSH supports the physical interpretation of the classification, although both variables are derived from the same simulation.
 
-![Consistency of the dynamical classification with sea surface height and temperature](figures/02_coherencia_ssh_temperatura.png)
+![Consistency of the dynamical classification with sea surface height and temperature](figures/06_physical_consistency.png)
 
-*Figure 2. Percentage of core area exhibiting the expected anomaly sign. Agreement is evaluated between variables from the same simulation.*
+*Figure 6. Percentage of core area exhibiting the expected anomaly sign. Agreement is evaluated between variables from the same simulation.*
 
 In the reference configuration (four-neighbour connectivity and a 1 cm SSH contour interval), 199 of 857 connected components are associated with closed contours. Only 29 have a single candidate seed, whereas 170 have multiple-seed associations. Geometric correspondence is therefore frequently limited. Unlike the temporal eddy tracking described by Chelton et al. (2011), this analysis examines structures in monthly mean fields rather than trajectories or eddy life cycles.
 
-![Geometric correspondence between rotational cores and closed SSH contours](figures/03_geometria_nucleos.png)
+![Geometric correspondence between rotational cores and closed SSH contours](figures/07_geometric_correspondence.png)
 
-*Figure 3. Cyclonic (light blue) and anticyclonic (light red) cores overlaid with reference SSH contours at 1 cm intervals. Dashed lines indicate contours associated with multiple seeds.*
+*Figure 7. Cyclonic (light blue) and anticyclonic (light red) cores overlaid with reference SSH contours at 1 cm intervals. Dashed lines indicate contours associated with multiple seeds.*
 
-![Relationship between temperature and sea surface height anomalies](figures/04_relacion_termica_dinamica.png)
+![Relationship between temperature and sea surface height anomalies](figures/08_thermal_dynamical_relationship.png)
 
-*Figure 4. Each marker represents a connected component. Colour denotes rotational polarity, marker size represents component area (capped at the 95th percentile), and black crosses indicate proximity to the model domain boundary.*
+*Figure 8. Each marker represents a connected component. Colour denotes rotational polarity, marker size represents component area (capped at the 95th percentile), and black crosses indicate proximity to the model domain boundary.*
 
-### 4.2. Horizontal thermal gradients
+### 4.3. Horizontal thermal gradients
 
 Regions where the thermal gradient exceeds the pooled 90th percentile account for approximately **7–12%** of the ocean area included in the analysis across the six periods. High-gradient regions occur preferentially at core margins and in the nearby surrounding ocean, with spatial variability across coastal distance bands. These patterns are consistent with a heterogeneous distribution of potential frontal zones, but do not demonstrate that rotational cores generate the fronts.
 
@@ -82,21 +104,21 @@ Frontal area percentages in regions with limited spatial support should be inter
 
 The occurrence of upwelling fronts and mesoscale structures off central Chile (Letelier et al., 2009) provides regional context for the enhanced gradients, without establishing a specific generation mechanism.
 
-### 4.3. Vertical thermal contrast and geographical adjustment
+### 4.4. Vertical thermal contrast and geographical adjustment
 
-![Geographically adjusted vertical temperature contrast](figures/05_perfil_termico_ajustado.png)
+![Geographically adjusted vertical temperature contrast](figures/09_adjusted_temperature_contrast.png)
 
-*Figure 5. Anticyclonic minus cyclonic (A − C) potential temperature difference as a function of depth. Grey: unadjusted contrast; blue and orange: geographically adjusted contrasts over fixed depth ranges. Shading indicates sensitivity to geographical stratification, not a confidence interval.*
+*Figure 9. Anticyclonic minus cyclonic (A − C) potential temperature difference as a function of depth. Grey: unadjusted contrast; blue and orange: geographically adjusted contrasts over fixed depth ranges. Shading indicates sensitivity to geographical stratification, not a confidence interval.*
 
 The unadjusted contrast is positive at all depths examined and generally reaches its maximum between 30 and 50 m. Geographical adjustment substantially reduces several contrasts, highlighting the influence of the coastal–offshore and latitudinal distribution of the cores. Nevertheless, positive contrasts persist throughout much of the upper ocean.
 
-![Robustness of the vertical thermal contrast](figures/06_robustez_vertical.png)
+![Robustness of the vertical thermal contrast](figures/10_vertical_contrast_robustness.png)
 
-*Figure 6. Approximate 95% simultaneous confidence band and envelope across admissible spatial block configurations. April 2002 is shown as a descriptive estimate only, because none of the configurations meets the spatial support criteria.*
+*Figure 10. Approximate 95% simultaneous confidence band and envelope across admissible spatial block configurations. April 2002 is shown as a descriptive estimate only, because none of the configurations meets the spatial support criteria.*
 
 In the five periods with admissible resampling configurations, the contrast is consistently positive at the sampled depths of **10, 20, and 30 m**. This finding is restricted to the depths and periods examined. Geographical overlap for the fixed depth range extending to 500 m is limited (5.9–14.9%), restricting the comparison to shared areas. The results illustrate the importance of examining the three-dimensional thermal structure of rotational features, as motivated by Chaigneau et al. (2011), but do not reproduce or validate their observational estimates.
 
-### 4.4. Depth and magnitude of the maximum vertical temperature gradient
+### 4.5. Depth and magnitude of the maximum vertical temperature gradient
 
 The regional mean depth of the maximum vertical temperature gradient increases from April to May in each of the three years studied. After geographical adjustment, all six depth estimates indicate a deeper maximum vertical temperature gradient beneath anticyclonic cores. Consistency across spatial block sizes varies by period.
 
@@ -111,9 +133,9 @@ The regional mean depth of the maximum vertical temperature gradient increases f
 
 *Table 1. Geographically adjusted estimates on fixed spatial support over 5–500 m. The 95% confidence intervals are pointwise percentile bootstrap intervals for each outcome and period, rather than simultaneous intervals.*
 
-![Spatial block bootstrap for maximum vertical temperature gradient diagnostics](figures/07_bootstrap_termoclina.png)
+![Spatial block bootstrap for maximum vertical temperature gradient diagnostics](figures/11_maximum_gradient_bootstrap.png)
 
-*Figure 7. Sensitivity to spatial block sizes of 75, 110, and 150 km. Crosses indicate configurations with insufficient spatial support; these are not interpreted as valid confidence intervals.*
+*Figure 11. Sensitivity to spatial block sizes of 75, 110, and 150 km. Crosses indicate configurations with insufficient spatial support; these are not interpreted as valid confidence intervals.*
 
 In four periods (April 2000 and all three May periods), the depth contrast remains positive across all three block sizes, with estimates ranging from **5.12 to 6.94 m**. For April 2001, the confidence interval includes zero. For April 2002, only the 75 km block size meets the operational spatial support criteria, preventing a robust comparison across block sizes.
 
@@ -136,7 +158,7 @@ Off central Chile, Correa-Ramirez et al. (2007) investigated the relationship be
 
 The next phase will extend the analysis to 11 years of CROCO output to investigate seasonal and interannual variability, assess the stability of the diagnostics, and evaluate the generalizability of the findings. In parallel, an oceanography–fisheries analysis is planned, subject to data availability, quality, permissions, and spatiotemporal overlap between the oceanographic and fisheries observations.
 
-This repository presents selected figures and a methodological summary of the study. A demonstration using synthetic data illustrates spatial weighting of temperature profiles.
+This repository presents selected figures and a methodological summary of the study. A [demonstration using synthetic data](synthetic_example.ipynb) illustrates spatial weighting of temperature profiles.
 
 ## Acknowledgements
 

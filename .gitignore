@@ -1,0 +1,17 @@
+*.nc
+*.nc4
+*.pkl
+*.pickle
+*.npz
+*.npy
+*.tmp
+*.env
+.env
+.ipynb_checkpoints/
+__pycache__/
+datos/
+data/
+checkpoints/
+resultados/
+*_privado*.ipynb
+*Bitacora*

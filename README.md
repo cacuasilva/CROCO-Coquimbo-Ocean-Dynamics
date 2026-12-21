@@ -6,9 +6,9 @@
 
 ## Abstract
 
-This study examines the relationship between rotation-dominated structures in the ocean circulation and the horizontal and vertical distribution of potential temperature off Coquimbo, within the Peru–Chile Current System. The workflow combines multidimensional oceanographic data processing, surface circulation diagnostics, thermal gradient analysis, reconstruction of physical depths, and uncertainty estimation through spatial resampling.
+This study examines the relationship between rotation-dominated structures in the ocean circulation and the horizontal and vertical distribution of potential temperature off Coquimbo, within the Peru–Chile Current System. The workflow combines multidimensional oceanographic data processing, surface circulation diagnostics, thermal gradient analysis, reconstruction of physical depths, hydrographic and dynamical sections, and uncertainty estimation through spatial resampling.
 
-The study covers three years of model output, with detailed analyses of surface dynamics and vertical thermal structure for six monthly periods: April and May of 2000, 2001, and 2002. The principal finding is a subsurface thermal contrast between cyclonic and anticyclonic regions that persists, although its magnitude decreases, after accounting for geographical differences. In four periods, the maximum vertical temperature gradient occurs at greater depths beneath anticyclonic cores, with consistent results across all three spatial block sizes tested.
+The study covers three years of model output, with detailed analyses of surface dynamics and vertical thermal structure for six monthly periods: April and May of 2000, 2001, and 2002. The principal finding is a subsurface thermal contrast between cyclonic and anticyclonic regions that persists, although its magnitude decreases, after accounting for geographical differences. In four periods, the maximum vertical temperature gradient occurs at greater depths beneath anticyclonic cores, with consistent results across all three spatial block sizes tested. Vertical sections reveal differences in subsurface hydrographic structure and meridional circulation consistent with the polarity of two selected rotational cores.
 
 The study is exploratory. It characterizes patterns in the model output and establishes a workflow for further research, without demonstrating causal relationships, long-term climate trends, or associations with fisheries.
 
@@ -31,7 +31,7 @@ Thermal structure also varies with distance from the coast and season. Letelier 
 | Model grid | 252 × 152 horizontal grid cells; 50 vertical levels |
 | Equivalent horizontal grid spacing | 2.662 km |
 | Ocean area evaluated | 228,566.646 km² |
-| Main variables | Potential temperature, sea surface height (SSH), horizontal velocity components, bathymetry, and grid metrics |
+| Main variables | Potential temperature, practical salinity, sea surface height (SSH), horizontal velocity components, bathymetry, and grid metrics |
 
 The model outputs were provided by the Centro de Estudios Avanzados en Zonas Áridas (CEAZA). The study periods are identified from the monthly files; the model time reference remains to be confirmed. The original NetCDF files are not distributed in this repository.
 
@@ -52,8 +52,10 @@ The model outputs were provided by the Centro de Estudios Avanzados en Zonas Ár
 | Geographical adjustment | Anticyclonic minus cyclonic (A − C) contrasts are estimated within shared strata of distance from the coast and latitude, using reference intervals of 25 km × 0.5°. Strata are weighted by their equivalent common area. Sensitivity to stratum size and origin is assessed. |
 | Uncertainty estimation | Residual semivariograms and joint spatial block bootstrap resampling, with sensitivity to block size, orientation, and origin. Configurations with insufficient spatial support are excluded. For the final maximum-gradient diagnostics, 3,000 bootstrap replicates and block sizes of 75, 110, and 150 km are used to estimate pointwise 95% confidence intervals. See Lahiri (2003). |
 | Maximum vertical temperature gradient | Depth and magnitude of the maximum vertical cooling rate within a reference depth range of 5–150 m. Sensitivity to alternative depth ranges and spatial support is assessed. This is an operational thermal diagnostic rather than a direct estimate of the pycnocline or mixed layer depth. |
+| Hydrographic sections | A fixed zonal transect near 30°S is compared across the six monthly periods on common spatial support at each depth. Two additional sections in May 2002 intersect selected cyclonic and anticyclonic connected components. Core centres are defined by the extreme local SSH anomaly within the interior of each component. Daily temperature, salinity and horizontal velocities are interpolated to physical depths between 5 and 500 m before monthly averaging. Velocities are collocated and rotated to geographical coordinates. |
+| Thermodynamic and dynamical diagnostics | Absolute Salinity, Conservative Temperature, potential density anomaly (σ₀), and squared buoyancy frequency (N²) are calculated using TEOS-10 (IOC, SCOR, & IAPSO, 2010). Normalized relative vorticity (ζ/f) and an estimate of normalized potential vorticity (q/f) are derived from the velocity and buoyancy fields on physical depth levels. The latter includes vertical shear and horizontal buoyancy gradients under the traditional approximation, neglecting horizontal gradients of vertical velocity. |
 
-**Computational tools:** Python, NumPy, pandas, xarray, SciPy, Matplotlib, pyproj, and NetCDF.
+**Computational tools:** Python, NumPy, pandas, xarray, SciPy, Matplotlib, pyproj, GSW (3.6.23), and NetCDF.
 
 ## 4. Results
 
@@ -139,11 +141,27 @@ The regional mean depth of the maximum vertical temperature gradient increases f
 
 In four periods (April 2000 and all three May periods), the depth contrast remains positive across all three block sizes, with estimates ranging from **5.12 to 6.94 m**. For April 2001, the confidence interval includes zero. For April 2002, only the 75 km block size meets the operational spatial support criteria, preventing a robust comparison across block sizes.
 
-Contrasts in gradient magnitude are more variable. May 2002 is the only period with a positive contrast across all three block sizes, with an estimated difference of **0.0490 °C/m**. These results are compatible with a reorganization of thermal structure associated with circulation, but do not demonstrate vertical pumping, isopycnal displacement, or mechanisms of subsurface eddy formation. Spatial resolution and the variables required to assess such mechanisms are important limitations, also highlighted by Contreras et al. (2019).
+Contrasts in gradient magnitude are more variable. May 2002 is the only period with a positive contrast across all three block sizes, with an estimated difference of **0.0490 °C/m**. These results are compatible with a reorganization of thermal structure associated with circulation, but do not establish vertical pumping or the mechanisms responsible for isopycnal displacement and subsurface eddy formation. Spatial resolution and the variables required to assess such mechanisms are important limitations, also highlighted by Contreras et al. (2019).
+
+### 4.6. Hydrographic and dynamical structure of selected rotational cores
+
+![Potential temperature and isopycnals along the fixed 30°S transect](figures/12_fixed_transect_temperature_density.png)
+
+*Figure 12. Monthly mean potential temperature (°C) and potential density anomaly (σ₀, kg m⁻³; black contours) along the fixed transect near 30°S in April and May 2000–2002. Common colour and depth scales facilitate comparisons among periods. The grey region denotes the continental margin and seafloor.*
+
+The fixed transect reveals cooler upper-ocean conditions in May than in April and differences in the depth and geometry of isopycnals among years. The upward inclination of several isopycnals towards the coast is consistent with an upwelling-influenced hydrographic structure, although the sections alone do not establish its forcing mechanisms.
+
+![Hydrographic and dynamical structure of cyclonic and anticyclonic cores in May 2002](figures/13_rotational_core_vertical_structure.png)
+
+*Figure 13. Vertical structure of two selected rotational cores in May 2002. (a) Local SSH anomaly (cm) within classified rotational regions and transect locations; (b, c) potential temperature; (d, e) practical salinity; (f, g) northward velocity; (h, i) squared buoyancy frequency (N²); (j, k) normalized relative vorticity (ζ/f); (l, m) estimated normalized potential vorticity (q/f). Black contours denote σ₀ (kg m⁻³), and the vertical dotted lines mark the SSH-based core centres. Positive horizontal distances are eastward. Each pair uses a common colour scale. Negative values of N² and estimated q/f are retained in the calculations and represented by white at the lower end of the colour scales, distinct from the grey seafloor. Uncoloured areas in the SSH map are not necessarily regions of zero anomaly.*
+
+The selected cyclonic core (30.51°S, 72.94°W) and anticyclonic core (32.29°S, 72.61°W) exhibit opposite local SSH anomaly signs and contrasting meridional circulation. The cyclonic section shows predominantly northward flow on its western flank and southward flow on its eastern flank, with an approximately reversed pattern in the anticyclonic section. These patterns are consistent with the respective rotational polarities in the Southern Hemisphere. The sections also reveal differences in isopycnal geometry, subsurface salinity and stratification. N² and estimated q/f are predominantly positive, with localized weak or negative values; these alone do not establish the occurrence of dynamical instabilities.
+
+The vertical diagnostics complement the geographical adjustment in section 4.4 by illustrating the subsurface expression of individual rotational structures. Contreras et al. (2019) used hydrographic and dynamical sections to investigate subsurface eddies off central Chile. Here, the use of monthly mean fields and a coarser model grid limits comparison with their analysis of eddy formation. The two selected cores are illustrative cases at different latitudes, not a geographically controlled comparison or representative sample of all rotational structures.
 
 ## 5. Scientific relevance and limitations
 
-This exploratory study establishes a regional analysis framework that accounts for the influence of geographical variability on local contrasts, quantifies uncertainty, and avoids treating spatially correlated grid cells as independent observations. The approach can be extended to longer periods and applied to studies of pelagic habitat.
+This exploratory study establishes a regional analysis framework that accounts for the influence of geographical variability on local contrasts, quantifies uncertainty, and avoids treating spatially correlated grid cells as independent observations. The approach can be extended to longer periods and applied to studies of pelagic habitat. In particular, the vertical sections provide a methodological basis for investigating how mesoscale circulation relates to the hydrographic conditions experienced by pelagic fish in the Humboldt Current System.
 
 Off central Chile, Correa-Ramirez et al. (2007) investigated the relationship between mesoscale dynamics and chlorophyll distribution. This provides a scientific rationale for future integration of oceanographic and fisheries data. However, the present study does not include chlorophyll, biomass, catch, fishing effort, or abundance observations. No biological response in anchoveta or other species is inferred.
 
@@ -152,7 +170,8 @@ Off central Chile, Correa-Ramirez et al. (2007) investigated the relationship be
 - The geographical adjustment is restricted to limited common spatial support, and bootstrap resampling does not account for every source of uncertainty.
 - Local vertical grid spacing of approximately 7–8 m requires differences smaller than that spacing to be interpreted as aggregate contrasts, rather than individually resolved displacements.
 - Independent validation against satellite altimetry, satellite sea surface temperature, or hydrographic profiles remains necessary, as does information on the simulation configuration and spin-up period.
-- The roles of salinity, density, the Peru–Chile Undercurrent, and interactions with the continental slope have not been evaluated.
+- Salinity and density are characterized in vertical sections, but water-mass attribution, the role of the Peru–Chile Undercurrent, and interactions with the continental slope have not been established.
+- Potential vorticity is estimated with a reduced diagnostic; monthly averaging and horizontal model resolution limit the interpretation of short-lived and submesoscale processes.
 
 ## 6. Future work
 
@@ -175,3 +194,4 @@ I gratefully acknowledge the [Centro de Estudios Avanzados en Zonas Áridas (CEA
 7. Chelton, D. B., Schlax, M. G., & Samelson, R. M. (2011). Global observations of nonlinear mesoscale eddies. *Progress in Oceanography, 91*, 167–216. https://doi.org/10.1016/j.pocean.2011.01.002
 8. Lahiri, S. N. (2003). *Resampling Methods for Dependent Data*. Springer. https://doi.org/10.1007/978-1-4757-3803-2
 9. CROCO. Technical documentation: *Grid and Coordinates*. https://croco-ocean.gitlabpages.inria.fr/croco_doc/model/model.grid.html
+10. IOC, SCOR, & IAPSO. (2010). *The international thermodynamic equation of seawater – 2010: Calculation and use of thermodynamic properties*. Intergovernmental Oceanographic Commission, Manuals and Guides No. 56, UNESCO, 196 pp. https://www.teos-10.org/pubs/TEOS-10_Manual.pdf
